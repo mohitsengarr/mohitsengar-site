@@ -4,6 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { SITE_URL } from "@/lib/person";
 import { BooksHeader, Crumbs } from "./ui";
 import { BOOK_SLUG, BOOK_SUBTITLE, BOOK_TITLE, LESSONS, OVERVIEWS } from "./ncert-physics-bhagavatam/data";
+import { C12_SLUG, C12_SUBTITLE, C12_TITLE, LESSONS as C12_LESSONS, SUBJECTS as C12_SUBJECTS } from "./ncert-class-12-bhagavatam/data";
 
 export const metadata: Metadata = {
   title: "Books by Mohit Sengar",
@@ -32,6 +33,21 @@ export default function BooksPage() {
             <p className="mt-2 text-slate-600">{BOOK_SUBTITLE}</p>
             <p className="mt-4 text-sm text-slate-500">
               {LESSONS.length} Class 12 chapters · {OVERVIEWS.length} Class 11 chapters
+            </p>
+            <span className="inline-block mt-4 text-emerald-700 font-semibold">Open the book →</span>
+          </div>
+        </Link>
+        <Link
+          href={`/books/${C12_SLUG}`}
+          className="mt-6 grid md:grid-cols-[220px_1fr] gap-6 border border-slate-200 rounded-2xl p-5 hover:border-emerald-400 hover:shadow-sm transition"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/books/ncert-physics/c12-07.jpg" alt="Yashoda churning curd with a rope" className="w-full h-44 md:h-full object-cover rounded-xl" />
+          <div>
+            <h2 className="text-2xl font-bold text-slate-900">{C12_TITLE}</h2>
+            <p className="mt-2 text-slate-600">{C12_SUBTITLE}</p>
+            <p className="mt-4 text-sm text-slate-500">
+              {C12_LESSONS.length + LESSONS.length} chapters · {C12_SUBJECTS.length} books
             </p>
             <span className="inline-block mt-4 text-emerald-700 font-semibold">Open the book →</span>
           </div>
